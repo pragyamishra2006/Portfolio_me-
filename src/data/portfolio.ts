@@ -150,12 +150,12 @@ export const SITE_CONFIG: SiteConfig = {
   gfgCertificateAlt: 'GeeksforGeeks GfG 160 - 160 Days of Problem Solving certificate awarded to Pragya Mishra',
   resumeUrl: '/assets/aistudio/Old_resume_76d06c8e.pdf',
   resumeFileName: 'Pragya_Mishra_Resume.pdf',
-  contactFormEndpoint: '',
+  contactFormEndpoint: 'https://formsubmit.co/ajax/pragya.mishra.0806@gmail.com',
   socials: {
     github: 'https://github.com/pragyamishra2006/',
     linkedin: 'https://www.linkedin.com/in/pragya-mishra',
     leetcode: 'https://leetcode.com/u/pragyamishra08/',
-    email: 'pragya.mishra.0806@example.com',
+    email: 'pragya.mishra.0806@gmail.com',
   },
   education: {
     degree: 'B.Tech Computer Science and Engineering',
@@ -344,7 +344,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     ],
     imageUrl: '/src/assets/images/rootlens_warm_editorial_1797700180096.jpg',
     imageAlt: 'Sculptural glass prism and copper arcs illustration representing RootLens multi-agent diagnosis',
-    githubUrl: '',
+    githubUrl: 'https://github.com/pragyamishra2006/RootLens-Multi-Agent-AI-System-for-Automated-Root-Cause-Analysis',
     liveDemoUrl: '',
   },
   {
@@ -396,8 +396,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     ],
     artworkVariant: 'averra',
     imageAlt: 'Editorial illustration of satellite contours and agricultural parcels for Averra AI',
-    githubUrl: '',
-    liveDemoUrl: '',
+    githubUrl: 'https://github.com/pragyamishra2006/Averra-AI-Intelligent-Agriculture-Crop-Monitoring-Platform',
+    liveDemoUrl: 'https://averra-ai-intelligent-agriculture-c.vercel.app/',
   },
   {
     id: 'intervora',
@@ -445,8 +445,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     ],
     artworkVariant: 'intervora',
     imageAlt: 'Editorial illustration of semantic vector retrieval and interview flow for Intervora',
-    githubUrl: '',
-    liveDemoUrl: '',
+    githubUrl: 'https://github.com/pragyamishra2006/Intervora',
+    liveDemoUrl: 'https://intervora.vercel.app/',
   },
   {
     id: 'trustforge',
@@ -486,8 +486,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     techStack: ['Python', 'AI Analysis', 'Authentication Security', 'REST APIs'],
     artworkVariant: 'trustforge',
     imageAlt: 'Editorial illustration of layered identity verification shields for TrustForge',
-    githubUrl: '',
-    liveDemoUrl: '',
+    githubUrl: 'https://github.com/pragyamishra2006/TrustForge-GitHub-Repository-Authenticity-Analyzer',
+    liveDemoUrl: 'https://trust-forge-git-hub-repository-auth.vercel.app/',
   },
   {
     id: 'finagent',
@@ -527,7 +527,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     techStack: ['Python', 'Agentic AI', 'Generative AI', 'AWS', 'REST APIs'],
     imageUrl: '/src/assets/images/finagent_warm_editorial_1797700178037.jpg',
     imageAlt: 'Sculptural warm ceramic and terracotta illustration representing FinAgent cloud cost balance',
-    githubUrl: '',
+    githubUrl: 'https://github.com/pragyamishra2006/FinAgent-AI-Powered-Cloud-Cost-Monitoring-Agent',
     liveDemoUrl: '',
   },
 ];

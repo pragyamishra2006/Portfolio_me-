@@ -1,4 +1,4 @@
-import { Code2, Github, Linkedin } from 'lucide-react';
+import { Code2, Github, Linkedin, Mail } from 'lucide-react';
 import { SITE_CONFIG } from '../data/portfolio';
 
 interface FooterProps {
@@ -29,6 +29,14 @@ export function Footer({ onNavigate, onUnconfiguredLink }: FooterProps) {
         </div>
 
         <div className="flex items-center gap-3">
+          <a
+            href={`mailto:${SITE_CONFIG.socials.email}`}
+            aria-label={`Email ${SITE_CONFIG.socials.email}`}
+            className="w-10 h-10 rounded-full bg-white/80 border border-[#1d1714]/10 text-[#1d1714] hover:bg-[#c44a22] hover:text-white flex items-center justify-center transition-colors"
+          >
+            <Mail className="w-4 h-4" />
+          </a>
+
           <a
             href={SITE_CONFIG.socials.github}
             target="_blank"

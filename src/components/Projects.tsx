@@ -159,7 +159,7 @@ export function Projects({
                       </button>
                     )}
 
-                    {project.liveDemoUrl ? (
+                    {project.liveDemoUrl && (
                       <a
                         href={project.liveDemoUrl}
                         target="_blank"
@@ -169,21 +169,6 @@ export function Projects({
                         <ExternalLink className="w-4 h-4" aria-hidden="true" />
                         <span>Live Demo</span>
                       </a>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleMissingLink(
-                            'Live Demo',
-                            project.name,
-                            'liveDemoUrl'
-                          )
-                        }
-                        className="inline-flex items-center gap-1.5 px-3 py-3 text-sm font-medium text-[#5b4e45] hover:text-[#c44a22] transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[44px]"
-                      >
-                        <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                        <span>Live Demo</span>
-                      </button>
                     )}
                   </div>
                 </div>

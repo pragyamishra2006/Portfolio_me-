@@ -110,7 +110,7 @@ export function ProjectCaseStudyPage({
               </button>
             )}
 
-            {project.liveDemoUrl ? (
+            {project.liveDemoUrl && (
               <a
                 href={project.liveDemoUrl}
                 target="_blank"
@@ -120,15 +120,6 @@ export function ProjectCaseStudyPage({
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
                 <span>Open Live Demo</span>
               </a>
-            ) : (
-              <button
-                type="button"
-                onClick={() => handleMissingLink('Live Demo', 'liveDemoUrl')}
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-[#1d1714] bg-white hover:bg-[#f5e7da] border border-[#1d1714]/12 rounded-full transition-colors cursor-pointer min-h-[44px]"
-              >
-                <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                <span>Configure Live Demo</span>
-              </button>
             )}
           </div>
         </header>
