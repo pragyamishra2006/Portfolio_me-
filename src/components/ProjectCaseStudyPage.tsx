@@ -9,6 +9,7 @@ import {
 import { motion } from 'framer-motion';
 import { PROJECTS, type ProjectCaseStudy } from '../data/portfolio';
 import { ImageWithFallback } from './ImageWithFallback';
+import { ProjectArtwork } from './ProjectArtwork';
 
 interface ProjectCaseStudyPageProps {
   project: ProjectCaseStudy;
@@ -70,6 +71,7 @@ export function ProjectCaseStudyPage({
 
         <span className="font-mono text-xs font-medium text-[#b5421c] tabular-nums">
           Case Study {project.number} · {project.category}
+          {project.timeline ? ` · ${project.timeline}` : ''}
         </span>
       </div>
 
@@ -133,13 +135,20 @@ export function ProjectCaseStudyPage({
 
         {/* Hero Visual Showcase */}
         <div className="rounded-[2rem] overflow-hidden border border-[#1d1714]/10 bg-[#f7ebde] shadow-[0_30px_70px_-30px_rgba(92,48,22,0.28)] aspect-[16/9]">
-          <ImageWithFallback
-            src={project.imageUrl}
-            alt={project.imageAlt}
-            loading="eager"
-            fallbackLabel={project.name}
-            className="w-full h-full object-cover"
-          />
+          {project.artworkVariant ? (
+            <ProjectArtwork
+              variant={project.artworkVariant}
+              title={project.imageAlt}
+            />
+          ) : (
+            <ImageWithFallback
+              src={project.imageUrl || ''}
+              alt={project.imageAlt}
+              loading="eager"
+              fallbackLabel={project.name}
+              className="w-full h-full object-cover"
+            />
+          )}
         </div>
 
         {/* Problem Statement & Solution Split */}

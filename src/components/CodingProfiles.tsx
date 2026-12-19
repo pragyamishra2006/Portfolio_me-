@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Code2, Flame, Github, Trophy } from 'lucide-react';
+import { ArrowUpRight, Code2, Flame, Github, Star, Trophy } from 'lucide-react';
 import { motion, useInView } from 'framer-motion';
 import { CODING_STATS, SITE_CONFIG } from '../data/portfolio';
 import { SectionHeading } from './SectionHeading';
@@ -8,10 +8,12 @@ function AnimatedCounter({
   target,
   prefix = '',
   suffix = '',
+  formatComma = false,
 }: {
   target: number;
   prefix?: string;
   suffix?: string;
+  formatComma?: boolean;
 }) {
   const ref = useRef<HTMLSpanElement | null>(null);
   const isInView = useInView(ref, { once: true, margin: '-40px' });
@@ -47,13 +49,12 @@ function AnimatedCounter({
   return (
     <span ref={ref} className="tabular-nums">
       {prefix}
-      {display}
+      {formatComma ? display.toLocaleString('en-US') : display}
       {suffix}
     </span>
   );
 }
 
-// Deterministic warm editorial matrix representing sustained daily discipline (illustrative, non-API)
 const PRACTICE_PATTERN = Array.from({ length: 12 }, (_, col) =>
   Array.from({ length: 7 }, (_, row) => {
     const score = (col * 5 + row * 3 + (col % 3) + (row % 2)) % 5;
@@ -68,11 +69,11 @@ export function CodingProfiles() {
         <SectionHeading
           index="04 · Problem Solving"
           title="Consistency is a skill I've built."
-          description="Competitive programming statistics are manually curated and editable—never fabricated live API feeds."
+          description="Competitive programming milestones across LeetCode and HackerRank—manually curated from my profiles and resume."
         />
 
-        {/* Animated KPI Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
+        {/* 4-Column Animated KPI Strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
           {CODING_STATS.map((stat, idx) => (
             <motion.div
               key={stat.id}
@@ -81,31 +82,38 @@ export function CodingProfiles() {
               viewport={{ once: true, margin: '-70px' }}
               transition={{
                 duration: 0.45,
-                delay: idx * 0.08,
+                delay: idx * 0.06,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="editorial-card rounded-3xl p-7"
+              className={`rounded-3xl p-6 ${
+                stat.id === 'hackerrank'
+                  ? 'bg-gradient-to-br from-[#fbe6d4] to-[#f4d2b6] border border-[#c44a22]/25'
+                  : 'editorial-card'
+              }`}
             >
-              <p className="font-display text-4xl sm:text-5xl font-bold text-[#1d1714] tracking-tight">
-                <span className={idx === 1 ? 'text-[#c44a22]' : ''}>
+              <p className="font-display text-3xl sm:text-4xl font-bold text-[#1d1714] tracking-tight">
+                <span className={stat.id === 'streak' || stat.id === 'hackerrank' ? 'text-[#c44a22]' : ''}>
                   <AnimatedCounter
                     target={stat.target}
                     prefix={stat.prefix}
                     suffix={stat.suffix}
+                    formatComma={stat.target >= 10000}
                   />
                 </span>
               </p>
               <p className="mt-2 font-display text-base font-semibold text-[#1d1714]">
                 {stat.label}
               </p>
-              <p className="mt-1 text-sm text-[#5b4e45]">{stat.detail}</p>
+              <p className="mt-1 text-xs sm:text-sm text-[#5b4e45]">
+                {stat.detail}
+              </p>
             </motion.div>
           ))}
         </div>
 
         {/* Interactive Profile Previews */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* LeetCode Preview Card */}
+          {/* LeetCode & HackerRank Highlight Card */}
           <motion.article
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -124,7 +132,7 @@ export function CodingProfiles() {
                       LeetCode
                     </h3>
                     <p className="font-mono text-xs text-[#6b4936]">
-                      @pragyamishra08
+                      @pragyamishra08 · Rating 1733
                     </p>
                   </div>
                 </div>
@@ -141,9 +149,10 @@ export function CodingProfiles() {
               </div>
 
               <p className="mt-5 text-sm sm:text-base text-[#4d3b31] leading-relaxed max-w-[54ch]">
-                Regular competitive programming participation focused on data
-                structures, algorithms, dynamic programming, graphs, and timed
-                weekly contests.
+                Regular competitive programming practice with 1000+ problems
+                solved, Rank 35,000, a 200+ day streak, and a contest rating of
+                1733—paired with 5-star ratings across Python, C++, SQL, and
+                Problem Solving on HackerRank.
               </p>
 
               {/* Editorial Consistency Visualization */}
@@ -154,7 +163,7 @@ export function CodingProfiles() {
                     Illustrative Practice Rhythm
                   </span>
                   <span className="font-mono text-[11px] text-[#7a6456]">
-                    Editable visual summary
+                    200+ day streak summary
                   </span>
                 </div>
                 <div className="grid grid-cols-12 gap-1.5" aria-hidden="true">
@@ -181,10 +190,15 @@ export function CodingProfiles() {
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#5c3e2c]">
               <span className="inline-flex items-center gap-1.5">
                 <Trophy className="w-3.5 h-3.5 text-[#c44a22]" aria-hidden="true" />
-                Weekly Contest Global Rank 499
+                Rank 35,000
               </span>
               <span aria-hidden="true">·</span>
-              <span>500+ Day Streak</span>
+              <span className="inline-flex items-center gap-1">
+                <Star className="w-3.5 h-3.5 text-[#c44a22]" aria-hidden="true" />
+                5★ HackerRank Coder
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>200+ Day Streak</span>
             </div>
           </motion.article>
 
@@ -197,47 +211,45 @@ export function CodingProfiles() {
             className="lg:col-span-5 rounded-[2rem] bg-[#201916] text-[#f9f0e8] p-7 sm:p-9 flex flex-col justify-between shadow-[0_24px_50px_-24px_rgba(29,23,20,0.45)]"
           >
             <div>
-              <div className="flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-2xl bg-white/10 text-white flex items-center justify-center">
-                    <Github className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-xl font-bold text-white">
-                      GitHub
-                    </h3>
-                    <p className="font-mono text-xs text-[#d6c2b3]">
-                      @pragyamishra2006
-                    </p>
-                  </div>
+              <div className="flex items-center gap-3">
+                <div className="w-11 h-11 rounded-2xl bg-white/10 text-white flex items-center justify-center">
+                  <Github className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="font-display text-xl font-bold text-white">
+                    GitHub
+                  </h3>
+                  <p className="font-mono text-xs text-[#d6c2b3]">
+                    @pragyamishra2006
+                  </p>
                 </div>
               </div>
 
               <p className="mt-5 text-sm sm:text-base text-[#dccbc0] leading-relaxed">
-                Home to my software builds, Agentic AI architectures, and
-                ongoing code experiments in Python, C++, and React.
+                Home to my AI, full-stack, computer vision, and distributed
+                reliability repositories.
               </p>
 
-              <div className="mt-7 space-y-3 pt-5 border-t border-white/10 text-sm">
-                <div className="flex items-center justify-between">
-                  <span className="font-medium text-white">FinAgent</span>
-                  <span className="font-mono text-xs text-[#f29f75]">
-                    Cloud Cost AI
-                  </span>
-                </div>
+              <div className="mt-6 space-y-2.5 pt-5 border-t border-white/10 text-sm">
                 <div className="flex items-center justify-between">
                   <span className="font-medium text-white">RootLens</span>
-                  <span className="font-mono text-xs text-[#f29f75]">
-                    Multi-Agent RCA
-                  </span>
+                  <span className="font-mono text-xs text-[#f29f75]">Multi-Agent RCA</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="font-medium text-white">
-                    Autonomous SRE Agent
-                  </span>
-                  <span className="font-mono text-xs text-[#f29f75]">
-                    Reliability AI
-                  </span>
+                  <span className="font-medium text-white">Averra AI</span>
+                  <span className="font-mono text-xs text-[#f29f75]">Satellite ML</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-medium text-white">Intervora</span>
+                  <span className="font-mono text-xs text-[#f29f75]">RAG Interviews</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-medium text-white">TrustForge</span>
+                  <span className="font-mono text-xs text-[#f29f75]">Auth Analyzer</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-medium text-white">FinAgent</span>
+                  <span className="font-mono text-xs text-[#f29f75]">Cloud Cost AI</span>
                 </div>
               </div>
             </div>

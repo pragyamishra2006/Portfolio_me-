@@ -2,6 +2,7 @@ import { ArrowUpRight, ExternalLink, Github } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { PROJECTS, type ProjectCaseStudy } from '../data/portfolio';
 import { ImageWithFallback } from './ImageWithFallback';
+import { ProjectArtwork } from './ProjectArtwork';
 import { SectionHeading } from './SectionHeading';
 
 interface ProjectsProps {
@@ -33,7 +34,7 @@ export function Projects({
         <SectionHeading
           index="03 · Featured Projects"
           title="Things I've built. Problems I've explored."
-          description="Three flagship Agentic AI systems presented like product stories. Select any project to open its full case study."
+          description="Flagship Agentic AI, computer vision, RAG, and authentication analysis builds from my resume and ongoing work. Select any project to open its full case study."
         />
 
         <div className="space-y-10 sm:space-y-12">
@@ -61,12 +62,19 @@ export function Projects({
                   }`}
                 >
                   <div className="aspect-[16/10] lg:aspect-auto lg:h-full w-full overflow-hidden">
-                    <ImageWithFallback
-                      src={project.imageUrl}
-                      alt={project.imageAlt}
-                      fallbackLabel={project.name}
-                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                    />
+                    {project.artworkVariant ? (
+                      <ProjectArtwork
+                        variant={project.artworkVariant}
+                        title={project.imageAlt}
+                      />
+                    ) : (
+                      <ImageWithFallback
+                        src={project.imageUrl || ''}
+                        alt={project.imageAlt}
+                        fallbackLabel={project.name}
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      />
+                    )}
                   </div>
                 </button>
 
@@ -77,9 +85,10 @@ export function Projects({
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-4 mb-5">
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                       <span className="font-mono text-sm font-medium text-[#c44a22] tabular-nums">
                         Project {project.number}
+                        {project.timeline ? ` · ${project.timeline}` : ''}
                       </span>
                       <span className="text-xs font-medium text-[#6b5d53]">
                         {project.category}

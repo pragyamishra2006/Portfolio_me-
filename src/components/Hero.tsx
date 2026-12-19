@@ -261,7 +261,7 @@ export function Hero({
                       LeetCode
                     </span>
                     <span className="font-mono text-[11px] text-[#a63a17] tabular-nums">
-                      Rank #499
+                      Rank 35,000
                     </span>
                   </div>
                   <div className="flex items-baseline justify-between gap-3">
@@ -274,7 +274,7 @@ export function Hero({
                     <div className="text-right">
                       <p className="font-display text-xl font-bold text-[#c44a22] tabular-nums flex items-center justify-end gap-1">
                         <Flame className="w-4 h-4" aria-hidden="true" />
-                        500+
+                        200+
                       </p>
                       <p className="text-[11px] text-[#5b4e45]">Day streak</p>
                     </div>
@@ -319,7 +319,7 @@ export function Hero({
                     ))}
                   </div>
                   <p className="text-[11px] text-[#5b4e45] mt-1">
-                    Illustrative cadence · 3 flagship builds
+                    5★ HackerRank · 5 AI projects
                   </p>
                 </motion.a>
               </div>
@@ -335,7 +335,7 @@ export function Hero({
               >
                 <div className="w-16 h-12 rounded-xl overflow-hidden shrink-0 bg-[#f5e5d7]">
                   <ImageWithFallback
-                    src={featuredPreview.imageUrl}
+                    src={featuredPreview.imageUrl || ''}
                     alt={featuredPreview.imageAlt}
                     loading="eager"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -346,7 +346,7 @@ export function Hero({
                     Project {featuredPreview.number} · Featured
                   </p>
                   <p className="font-display text-sm font-semibold text-[#1d1714] truncate">
-                    {featuredPreview.name} — Cloud Cost Agent
+                    {featuredPreview.name} — Multi-Agent RCA
                   </p>
                 </div>
                 <ArrowRight
